@@ -18,7 +18,7 @@ following, the audit is void** and cannot be redone with you as the reviewer.
 
 - Any KC draft produced by any system (Qwen, Gemma, DeepSeek, or any pipeline variant).
 - The existing expert reference library, in any form, including quotes from it.
-- Reviewer A's `pre_seed_source_memo`, action codes, or reason codes.
+- Reviewer A's review notes, action codes, or reason codes.
 - Any evaluation result, score, or ranking from this project.
 - The `04_gold/` directory or anything derived from it.
 

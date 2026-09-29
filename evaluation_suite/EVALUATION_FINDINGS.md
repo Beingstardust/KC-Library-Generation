@@ -878,7 +878,7 @@ result.
 **CORRECTION 2026-09-01 — this finding over-claimed and its headline is withdrawn.**
 
 Two errors. First, the reference library was *designed* as expert-edited machine output with
-source-first review before seed exposure, so `ACCEPT` means **corpus-verified complete**, not
+every draft checked against the course corpus, so `ACCEPT` means **corpus-verified complete**, not
 unexamined — a seed-arm score of 1.0 on that stratum is a true positive, not a tautology. Second,
 and more seriously, the `CHANGED` stratum is **selected on Qwen having failed**: the expert edited
 precisely the drafts that were deficient. A low Qwen score there is therefore expected by
@@ -928,7 +928,7 @@ Independently confirmed here by 8-gram overlap between each arm's drafts and the
 
 #### Why the existing controls do not cover this
 
-`ANTI_ANCHORING_PROTOCOL.md` anticipated the risk and implements six controls. Two matter here:
+`ANTI_ANCHORING_PROTOCOL.md` anticipated the risk and lists six controls, three of which were applied. Two matter here:
 
 - **Control 4 — no lexical similarity evaluation.** BLEU/ROUGE/edit distance are excluded precisely
   because "surface similarity would structurally favor Qwen". Vital-nugget recall is *semantic and

@@ -8,9 +8,8 @@ review_case_id, variant_label, unit_id, with the true arm identity kept only in 
 
 Stratification is by top-level topic (second path element of hierarchy_path, e.g. "Classification",
 "Evaluation", "Feature Selection", "Clustering") so the 30-KC sample isn't accidentally concentrated
-in one topic area. hierarchy_path/canonical_name are identity fields, not seed content (see
-02_curation/reference_console.py's KCRoster - the same distinction applies here), so reading them
-from 01_seed/qwen_seed.jsonl for sampling purposes does not touch anything that needs to stay hidden.
+in one topic area. hierarchy_path/canonical_name are identity fields, not seed content, so reading
+them from 01_seed/qwen_seed.jsonl for sampling purposes does not touch anything that needs to stay hidden.
 """
 from __future__ import annotations
 

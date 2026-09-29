@@ -1,5 +1,5 @@
 """One-shot: freeze the designated Qwen seed (extrinsic P-Q, see 00_freeze/CANDIDATE_FREEZE_MANIFEST.json
-seed_source_designation) into the immutable per-KC seed store the curation console reads from.
+seed_source_designation) into the immutable per-KC seed store used for the expert review.
 
 Run once. Output files (qwen_seed.jsonl, qwen_seed_manifest.json) are never overwritten by the
 console - the console only reads them. Re-running this script after curation has started would
@@ -90,7 +90,7 @@ def main() -> None:
         "output_sha256": out_hash,
         "n_kc": len(seed_rows),
         "status_counts": status_counts,
-        "immutability_note": "This file is never edited in place after generation. The curation console (02_curation/reference_console.py) opens it read-only. If build_seed_snapshot.py is ever re-run, the resulting qwen_seed.jsonl sha256 must be compared against this manifest's output_sha256 before any console session trusts it - a mismatch means the seed changed after curation may have started, which must be treated as a protocol violation and investigated, not silently accepted.",
+        "immutability_note": "This file is never edited in place after generation. If build_seed_snapshot.py is ever re-run, the resulting qwen_seed.jsonl sha256 must be compared against this manifest's output_sha256 before it is trusted - a mismatch means the seed changed after curation may have started, which must be treated as a protocol violation and investigated, not silently accepted.",
     }
     with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)

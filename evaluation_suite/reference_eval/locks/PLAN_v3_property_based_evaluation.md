@@ -38,7 +38,7 @@ out-of-domain to within 0.021), serial-position sensitivity (F-45), the task-dep
 ### Survives — abstention correctness
 Already computed, corpus-grounded, needs no reference. Ground truth is the expert's
 `support_state` (SUPPORTED 150 / UNSUPPORTED 7 / PARTIALLY 2), which is a judgement about the
-**corpus**, made source-first. Scored as selective-refusal, per RefusalBench.
+**corpus**, made against the course corpus. Scored as selective-refusal, per RefusalBench.
 
 Result already in hand: Proposed catches 7/7 unsupported KCs (**0 missed refusals**); DOS-RAG misses
 5 of 7. This cuts directly against the faithfulness ranking and is the clearest pipeline-safety
@@ -59,7 +59,7 @@ inside its evidence*. That is a **generation** property, not overall quality. Ke
 
 ### Corrected — the seed-bias write-up (F-48)
 F-48 over-claimed. The reference library was *designed* as expert-edited machine output, with
-source-first review before seed exposure; `ACCEPT` means **corpus-verified complete**, not
+every draft checked against the course corpus; `ACCEPT` means **corpus-verified complete**, not
 unexamined, so a seed-arm score of 1.0 on that stratum is a true positive and not a tautology. The
 `CHANGED` stratum is *selected on Qwen having failed*, so it is a biased-low sample for Qwen by
 construction — a selection effect, which F-48 buried as a caveat instead of leading with. The

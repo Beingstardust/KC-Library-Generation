@@ -9,13 +9,12 @@ A source-grounded, expert-curated reference library covering all 159 Data Mining
 ```
 freeze all candidate systems
         ↓
-expert inspects ORIGINAL COURSE CORPUS first
+expert reviews each frozen machine draft in the review console,
+together with the evidence it was drafted from
         ↓
-expert commits source-based judgment BEFORE seeing the machine draft
+expert checks the draft against the ORIGINAL COURSE CORPUS directly
         ↓
-machine draft revealed only as an editing scaffold
-        ↓
-expert accepts / edits / rewrites against the SOURCE CORPUS
+expert approves, edits and approves, or rejects the draft
         ↓
 sentence/claim-level source provenance recorded
         ↓
@@ -32,11 +31,11 @@ decisions and NOT a source of inter-rater agreement)
 "independent blind validation" and "adjudication of every disagreement" stage. That stage did not
 happen; see `EXPERT_REFERENCE_ADJUDICATION_REPORT.md` for the correction and the evidence.
 
-**Stage A (source-first).** For each KC the expert saw only the KC name and its position in the curriculum, searched the original course corpus with deterministic (non-LLM) tooling, and committed a source-support state, cited source passages, and a short memo — all before the machine draft was revealed. Stage A is hashed and timestamped at commit and is immutable thereafter; later corrections are recorded as separate, reasoned amendments that leave the original intact.
+**Review.** For each KC the expert reviewed the frozen machine draft in the review console, together with the evidence it was drafted from, and checked it against the original course corpus directly. The expert acted as a strict judge, because the reviewed library also serves as the evaluation reference, and recorded a source-support state and source provenance for the final text. An earlier version of this document described a separate curation console that hid the draft until the expert had committed a source judgment; the review was not run that way.
 
-**Stage B/C (post-edit).** Only then was the frozen machine draft revealed, as an editing scaffold, with a standing instruction to write from the corpus rather than from the draft's wording and to preserve its text only where independently judged the clearest source-faithful representation. The expert chose one of `ACCEPT`, `MINOR_EDIT`, `MAJOR_EDIT`, `REPLACE`, `NO_REFERENCE_CORPUS_UNSUPPORTED`, with reason codes, and recorded source provenance for the final text.
+**Recorded actions.** In the console the expert approved the draft, edited and approved it, or rejected it. The actions are stored as `ACCEPT`, `MINOR_EDIT`, `MAJOR_EDIT`, `REPLACE` and `NO_REFERENCE_CORPUS_UNSUPPORTED`: `MINOR_EDIT` and `MAJOR_EDIT` were distinguished by the size of the change between the machine draft and the approved text, `REPLACE` marks drafts that were rewritten, including abstentions for which the expert wrote the entry, and `NO_REFERENCE_CORPUS_UNSUPPORTED` marks units the expert found unsupported by the course corpus.
 
-Automated tooling assisted with file navigation, corpus search, citation bookkeeping, hashing, schema enforcement, and blind-review preparation. No automated component proposed a definition, a missing formula, a sibling concept, or an edit. Seed-hiding was enforced in code, not by convention: the seed store refused to return draft text for a KC whose Stage A was not yet committed.
+Automated tooling assisted with file navigation, corpus search, citation bookkeeping, hashing, schema enforcement, and blind-review preparation. No automated component proposed a definition, a missing formula, a sibling concept, or an edit.
 
 ## The authority
 

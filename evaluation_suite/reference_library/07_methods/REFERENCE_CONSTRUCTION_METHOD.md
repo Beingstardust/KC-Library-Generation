@@ -1,34 +1,35 @@
 # Reference Construction Method
 
-This document describes how the expert-curated reference KC library for the 159 Data Mining KCs was built, and the research basis for that design. It is a methods document, not a status report — see `08_audits/curation_progress.json` for live progress and `04_gold/EXPERT_REFERENCE_REPORT.md` for the completed result.
+This document describes how the expert-curated reference KC library for the 159 Data Mining KCs was built, and the research basis for that design. It is a methods document, not a status report — see `04_gold/` for the completed result.
 
 ## 1. What this artifact is, and is not
 
-The reference is **not** simply "Qwen draft → light proofreading → gold." The Qwen seed (frozen `extrinsic P-Q`, see `00_freeze/CANDIDATE_FREEZE_MANIFEST.json`) is used only as an editing scaffold, revealed to the expert only after the expert has already committed a source-based judgment. The protocol is:
+The reference is **not** simply "Qwen draft → light proofreading → gold." Each frozen Qwen draft (`extrinsic P-Q`, see `00_freeze/CANDIDATE_FREEZE_MANIFEST.json`) was reviewed by the expert as a strict judge, because the reviewed library also serves as the evaluation reference. The protocol is:
 
 ```
 freeze all candidate systems
         ↓
-expert inspects ORIGINAL COURSE CORPUS first
+expert reviews each frozen Qwen draft in the review console,
+together with the evidence it was drafted from
         ↓
-expert commits source-based judgment BEFORE seeing Qwen
+expert checks the draft against the ORIGINAL COURSE CORPUS directly
         ↓
-Qwen seed revealed only as an editing scaffold
+expert approves, edits and approves, or rejects the draft
         ↓
-expert accepts / edits / rewrites against SOURCE CORPUS
-        ↓
-sentence/claim-level source provenance recorded
-        ↓
-independent blind validation pathway
-        ↓
-adjudication if necessary
+source provenance recorded for the final text
         ↓
 frozen expert-curated reference library
+        ↓
+independent seed-blind reconstruction of a 30-unit sample
         ↓
 later claim-level RAG evaluation
 ```
 
-The original course corpus (`corpus_support/sentence_corpus.jsonl`, extracted from the 4 PDFs in `corpus_support/source_pdfs/`) is the sole authority. The Proposed evidence packet, the Base Dense evidence packet, DOS-RAG evidence, and the Qwen seed text itself are explicitly **not** authoritative — the console's source-search tooling (`02_curation/corpus_search.py`) is built exclusively against the sentence corpus, never against any candidate's retrieval evidence, precisely so that a retrieval failure in any one candidate system cannot get baked into the reference and bias the evaluation toward or against that system.
+The review ran in the same interactive review console that serves as the pipeline's expert-review step. The recorded actions are `ACCEPT`, `MINOR_EDIT`, `MAJOR_EDIT`, `REPLACE` and `NO_REFERENCE_CORPUS_UNSUPPORTED`. `MINOR_EDIT` and `MAJOR_EDIT` were distinguished by the size of the change between the machine draft and the approved text; `REPLACE` marks drafts that were rewritten, including abstentions for which the expert wrote the entry; `NO_REFERENCE_CORPUS_UNSUPPORTED` marks units the expert found unsupported by the course corpus.
+
+An earlier version of this document described a separate curation console that hid the draft until the expert had committed a source judgment. The review was not run that way, and that console is not part of this repository.
+
+The original course corpus (`corpus_support/sentence_corpus.jsonl`, extracted from the 4 PDFs in `corpus_support/source_pdfs/`) is the sole authority. The evidence shown with a draft supports the review but is not authoritative, and neither is the Qwen seed text itself: every retained statement must be supported by the course corpus, so that a retrieval failure in the seeding system cannot get baked into the reference and bias the evaluation toward or against that system.
 
 No automatic KES and no second automatic KC-generation pipeline was built for reference creation. Automated code in this directory does file navigation, corpus search, citation bookkeeping, hashing, schema enforcement, version control, and blind-review preparation — it never tells the expert what a KC definition should be.
 
@@ -36,7 +37,7 @@ No automatic KES and no second automatic KC-generation pipeline was built for re
 
 We do **not** claim: *"the reference is unbiased because a human edited it."* That claim is not supportable.
 
-The correct claim is: *the reference was seeded from a frozen machine draft, so a potential anchoring effect was treated as an explicit validity threat. The reference-construction protocol therefore required source-first expert judgment before seed exposure, full source provenance, independent blind validation, and a separate seed-bias audit.* This distinction is preserved in every methods document in this directory and must be preserved in the thesis text.
+The correct claim is: *the reference was seeded from a frozen machine draft, so a potential anchoring effect was treated as an explicit validity threat. The reference-construction protocol therefore required source provenance in the course corpus for every retained statement, including accepted drafts, and a separate seed-blind reconstruction audit.* This distinction is preserved in every methods document in this directory and must be preserved in the thesis text.
 
 ## 3. Research basis
 
@@ -46,11 +47,11 @@ Artemova et al. (2025), *Beemo: Benchmark of Expert-edited Machine-generated Out
 
 ### 3b. Explicit anchoring-risk evidence
 
-Schroeder, Roy, and Kabbara (2025), *Just Put a Human in the Loop? Investigating LLM-Assisted Annotation for Subjective Tasks*, Findings of ACL 2025 (`10.18653/v1/2025.findings-acl.1323`). Their preregistered study found annotators exposed to LLM suggestions strongly adopted those suggestions, shifting label distributions, and that using such LLM-assisted labels for evaluation could inflate reported model performance. This is the primary justification for the anti-anchoring controls in this protocol (see `ANTI_ANCHORING_PROTOCOL.md`): source-first review before seed exposure, frozen candidates before reference construction, a full edit audit trail, no lexical similarity evaluation, blind independent reference validation, and an explicit seed-bias sensitivity analysis.
+Schroeder, Roy, and Kabbara (2025), *Just Put a Human in the Loop? Investigating LLM-Assisted Annotation for Subjective Tasks*, Findings of ACL 2025 (`10.18653/v1/2025.findings-acl.1323`). Their preregistered study found annotators exposed to LLM suggestions strongly adopted those suggestions, shifting label distributions, and that using such LLM-assisted labels for evaluation could inflate reported model performance. This is the primary justification for the anti-anchoring controls applied here (see `ANTI_ANCHORING_PROTOCOL.md`): frozen candidates before reference construction, no lexical similarity evaluation, and a seed-blind reconstruction audit.
 
 ### 3c. Post-edited reference contamination
 
-Kloudová, Bojar, and Popel (2021), *Detecting Post-Edited References and Their Effect on Human Evaluation*, HumEval 2021. The study demonstrates that post-edited machine-generated references can retain characteristics and errors from the system used to seed them. We use this as justification for: never assuming an accepted Qwen sentence is correct merely because the expert did not immediately notice an error (Stage C still requires corpus provenance even for `ACCEPT`); requiring corpus verification even for `ACCEPT`; running independent blind validation (`03_validation/`); and not using BLEU/ROUGE/edit-distance-to-reference as the primary comparison among Qwen/Gemma/DeepSeek.
+Kloudová, Bojar, and Popel (2021), *Detecting Post-Edited References and Their Effect on Human Evaluation*, HumEval 2021. The study demonstrates that post-edited machine-generated references can retain characteristics and errors from the system used to seed them. We use this as justification for: never assuming an accepted Qwen sentence is correct merely because the expert did not immediately notice an error; requiring corpus verification even for `ACCEPT`; running the seed-blind reconstruction audit (`05_seed_bias_audit/`); and not using BLEU/ROUGE/edit-distance-to-reference as the primary comparison among Qwen/Gemma/DeepSeek.
 
 ### 3d. Human gold/reference evaluation
 
@@ -84,18 +85,14 @@ Reference construction here is expensive, manual, expert-supervised, performed o
 
 ## 6. Wording to preserve in the thesis
 
-> "The reference KC library was created by expert post-editing of the frozen Qwen-generated library, but the machine draft was deliberately withheld during the first stage of each review. The expert first inspected the original course corpus, recorded the corpus support state and relevant source passages, and committed a short source-based memo. Only then was the frozen machine draft revealed as an editing scaffold. The expert could accept, modify, replace, or reject the draft, and all final reference content retained source provenance."
+> "The reference KC library was created by expert post-editing of the frozen Qwen-generated library. The expert reviewed each draft together with the evidence it was drafted from and checked it against the original course corpus directly. The expert could accept, modify, replace, or reject the draft, and all final reference content retained source provenance."
 >
 > "Because machine-assisted annotation can anchor human judgments, we treated the use of a machine seed as an explicit validity threat rather than assuming human post-editing removed the bias." (cite Schroeder et al. 2025; Kloudová et al. 2021)
 >
 > "To reduce the possibility that machine-specific phrasing influenced later system comparisons, evaluation was based on semantic, source-aware, claim-level judgments rather than lexical overlap with the reference." (cite RAGChecker 2024; RAGAS 2024)
 
-If secondary blind validation is completed (`03_validation/`):
-
-> "The final reference was independently validated against the original course corpus by a reviewer who did not see the machine seed or the identity of any evaluated system."
-
-If blind reconstruction is completed (`05_seed_bias_audit/`):
+Blind reconstruction was completed (`05_seed_bias_audit/`):
 
 > "A stratified subset was additionally reconstructed from the source corpus by a seed-blind reviewer to quantify whether the post-editing procedure changed the substantive reference content."
 
-Neither of the last two claims may be made unless the corresponding workflow was actually run — see `05_seed_bias_audit/SEED_ANCHORING_AUDIT.md` for whether it was.
+No secondary blind validation of the reference took place (see `../../paper_methods/EXPERT_REFERENCE_ADJUDICATION_REPORT.md`), so no claim of independent validation may be made.

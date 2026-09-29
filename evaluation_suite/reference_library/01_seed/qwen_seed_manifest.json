@@ -12,5 +12,5 @@
     "abstained": 14,
     "technical_failure": 1
   },
-  "immutability_note": "This file is never edited in place after generation. The curation console (02_curation/reference_console.py) opens it read-only. If build_seed_snapshot.py is ever re-run, the resulting qwen_seed.jsonl sha256 must be compared against this manifest's output_sha256 before any console session trusts it - a mismatch means the seed changed after curation may have started, which must be treated as a protocol violation and investigated, not silently accepted."
+  "immutability_note": "This file is never edited in place after generation. If build_seed_snapshot.py is ever re-run, the resulting qwen_seed.jsonl sha256 must be compared against this manifest's output_sha256 before it is trusted - a mismatch means the seed changed after curation may have started, which must be treated as a protocol violation and investigated, not silently accepted."
 }

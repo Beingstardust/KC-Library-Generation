@@ -70,7 +70,7 @@ Scanned 23 files · 135 hits · **63 need review**
 | `blanket JUDGE_QUALIFIED` | `reference_eval/locks/PREREG_F40_calibration.md` | 73 | `JUDGE_QUALIFIED=false`, and nothing here licenses absolute quality claims. |
 | `blanket JUDGE_QUALIFIED` | `reference_eval/locks/PREREG_F45_dilution.md` | 59 | - A flat result does **not** make context recall valid in absolute terms; `JUDGE_QUALIFIED=false` |
 | `proved` | `reference_library/00_freeze/CANDIDATE_FREEZE_REPORT.md` | 39 | None of the 7 candidate files, the corpus, the PDFs, or the hierarchy overlay may be regenerated, repaired, or modified using anything learned during  |
-| `gold standard` | `reference_library/07_methods/REFERENCE_CONSTRUCTION_METHOD.md` | 57 | Thomson and Reiter (2020), *A Gold Standard Methodology for Evaluating Accuracy in Data-To-Text Systems*, INLG 2020 (`10.18653/v1/2020.inlg-1.22`). Pr |
+| `gold standard` | `reference_library/07_methods/REFERENCE_CONSTRUCTION_METHOD.md` | 58 | Thomson and Reiter (2020), *A Gold Standard Methodology for Evaluating Accuracy in Data-To-Text Systems*, INLG 2020 (`10.18653/v1/2020.inlg-1.22`). Pr |
 
 ## All hits by classification
 
