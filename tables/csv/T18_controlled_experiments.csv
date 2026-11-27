@@ -1,0 +1,3 @@
+experiment,fixed,varied
+Drafter sensitivity,AutoKLib evidence,"Qwen, Gemma, DeepSeek"
+Retrieval comparison,Qwen drafter,"AutoKLib, DOS RAG, Dense (plus DOS RAG with a matched budget)"

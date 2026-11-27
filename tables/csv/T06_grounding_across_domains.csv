@@ -1,0 +1,10 @@
+domain,drafter,drafts,grounding_primary
+Data Mining,Qwen,143,0.9519
+Data Mining,Gemma,133,0.9661
+Data Mining,DeepSeek,148,0.8169
+Mathematics,Qwen,65,0.9199
+Mathematics,Gemma,68,0.9294
+Mathematics,DeepSeek,69,0.6817
+Sociology,Qwen,148,0.9666
+Sociology,Gemma,148,0.9943
+Sociology,DeepSeek,148,0.8909

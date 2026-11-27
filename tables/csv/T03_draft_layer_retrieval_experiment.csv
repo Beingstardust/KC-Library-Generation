@@ -1,0 +1,5 @@
+retrieval,tokens_per_unit,drafted_of_159,grounding_drafts,grounding_primary,grounding_secondary,coverage_scorable,coverage_length_adjusted
+AutoKLib,1111,144,144,0.9517,0.6275,0.8193,0.836
+DOS RAG,2906,154,154,0.9691,0.9218,0.7369,0.6751
+"DOS RAG, matched budget",1005,142,142,0.9274,0.7133,0.5671,0.6354
+Dense,2187,147,147,0.9354,0.7073,0.5654,0.605

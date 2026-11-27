@@ -1,0 +1,10 @@
+domain,drafter_a,drafter_b,units,diff,ci95_low,ci95_high,units_a_higher,units_b_higher,sign_test_p,holm_p
+Data Mining,Gemma,Qwen,127,0.0245,0.0039,0.0461,35,15,6.600e-03,6.600e-03
+Data Mining,DeepSeek,Qwen,141,-0.1129,-0.1409,-0.0858,15,76,5.477e-11,1.232e-10
+Data Mining,DeepSeek,Gemma,132,-0.1474,-0.1838,-0.1122,12,70,4.108e-11,1.232e-10
+Mathematics,Gemma,Qwen,65,0.0063,-0.0289,0.0417,19,20,1.000e+00,1.000e+00
+Mathematics,DeepSeek,Qwen,65,-0.2142,-0.2659,-0.1641,5,52,6.402e-11,1.921e-10
+Mathematics,DeepSeek,Gemma,68,-0.2402,-0.3025,-0.1797,5,52,6.402e-11,1.921e-10
+Sociology,Gemma,Qwen,148,0.0276,0.0127,0.045,27,5,1.131e-04,1.131e-04
+Sociology,DeepSeek,Qwen,148,-0.0758,-0.1042,-0.0493,13,49,4.818e-06,9.635e-06
+Sociology,DeepSeek,Gemma,148,-0.1034,-0.1342,-0.0747,2,51,3.180e-13,9.539e-13

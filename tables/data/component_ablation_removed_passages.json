@@ -1,0 +1,19 @@
+{
+ "description": "Passages present in the evidence packs when one filter is switched off but absent from the full pipeline's packs, counted by their relevance grade (all 159 Data Mining units). UNJUDGED passages fall outside every pooled top-20 and carry no grade.",
+ "filters": {
+  "relative threshold": {
+   "removed_passages": 776,
+   "DEFINITIONAL": 75,
+   "RELATED": 219,
+   "NOT_RELEVANT": 306,
+   "UNJUDGED": 176
+  },
+  "sibling check": {
+   "removed_passages": 125,
+   "DEFINITIONAL": 33,
+   "RELATED": 42,
+   "NOT_RELEVANT": 33,
+   "UNJUDGED": 17
+  }
+ }
+}

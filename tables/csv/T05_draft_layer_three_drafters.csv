@@ -1,0 +1,4 @@
+drafter,drafted_of_159,grounding_drafts,grounding_primary,grounding_secondary,coverage_scorable,coverage_drafted_only,coverage_length_adjusted
+Qwen,145,143,0.9518,0.6406,0.8532,0.8947,0.8655
+Gemma,149,133,0.9634,0.6966,0.7472,0.7675,0.7731
+DeepSeek,149,148,0.813,0.5865,0.6726,0.6909,0.7961

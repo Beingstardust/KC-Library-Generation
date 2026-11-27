@@ -1,0 +1,4 @@
+a,b,units,diff,ci95_low,ci95_high,units_a_better,units_b_better,holm_p,units_drafted_both,raw_diff_drafted,length_adjusted_diff,adj_ci95_low,adj_ci95_high
+Qwen,Gemma,151,0.106,0.0741,0.1398,44,2,0.0,144,0.1112,0.0818,0.0266,0.1357
+Qwen,DeepSeek,151,0.1806,0.1345,0.2278,65,7,0.0,143,0.1855,0.0598,-0.0005,0.173
+Gemma,DeepSeek,151,0.0746,0.0274,0.1224,47,24,0.008555,146,0.072,-0.025,-0.0675,0.0803

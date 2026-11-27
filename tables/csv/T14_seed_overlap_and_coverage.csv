@@ -1,0 +1,8 @@
+configuration,eight_gram_overlap,coverage_drafted_only,coverage_scorable
+"Qwen, drafter experiment (seed configuration)",0.8074,0.8947,0.8532
+"AutoKLib, retrieval experiment (Qwen)",0.3151,0.8651,0.8193
+Gemma,0.0889,0.7675,0.7472
+"DOS RAG, matched budget (Qwen)",0.054,0.6161,0.5671
+DOS RAG (Qwen),0.0514,0.7519,0.7369
+Dense (Qwen),0.0428,0.5928,0.5654
+DeepSeek,0.0147,0.6909,0.6726

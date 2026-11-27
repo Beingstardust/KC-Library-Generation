@@ -1,0 +1,4 @@
+quantity,unit,labels
+Retrieval quality,Passage,"DEFINITIONAL (2), RELATED (1), NOT_RELEVANT (0)"
+Grounding,Claim,"SUPPORTED, UNSUPPORTED, CONTRADICTED; secondary judge: support probability of at least 0.5"
+Coverage,Vital nugget,"SUPPORTED, PARTIAL, NOT_SUPPORTED; only SUPPORTED counts"

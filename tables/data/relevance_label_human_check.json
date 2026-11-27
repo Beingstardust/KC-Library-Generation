@@ -1,0 +1,306 @@
+{
+  "plan": "POOLED_QREL_HUMAN_VALIDATION_PLAN.md (P2)",
+  "partial": false,
+  "n_labelled": 270,
+  "n_total": 270,
+  "pool_total_labels": 8246,
+  "stratum_population_total": 8400,
+  "population_note": "Stratum populations sum to config-occurrence count, not unique pooled labels: a passage retrieved by more than one configuration occupies a cell per configuration while carrying a single judged label.",
+  "binary_relevant_vs_not": {
+    "n_pairs": 270,
+    "unweighted_raw_agreement": 0.9926,
+    "pool_reweighted_raw_agreement": 0.9935,
+    "gwet_ac1_unweighted": 0.9852,
+    "cohen_kappa_unweighted": 0.9852,
+    "per_stratum": [
+      {
+        "stratum": "BaseDense|NOT_RELEVANT|1-5",
+        "n_sampled": 15,
+        "cell_population": 477,
+        "pool_weight": 0.056786,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|NOT_RELEVANT|11-20",
+        "n_sampled": 15,
+        "cell_population": 1197,
+        "pool_weight": 0.1425,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|NOT_RELEVANT|6-10",
+        "n_sampled": 15,
+        "cell_population": 538,
+        "pool_weight": 0.064048,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|relevant|1-5",
+        "n_sampled": 15,
+        "cell_population": 318,
+        "pool_weight": 0.037857,
+        "raw_agreement": 0.9333
+      },
+      {
+        "stratum": "BaseDense|relevant|11-20",
+        "n_sampled": 15,
+        "cell_population": 393,
+        "pool_weight": 0.046786,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|relevant|6-10",
+        "n_sampled": 15,
+        "cell_population": 257,
+        "pool_weight": 0.030595,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|NOT_RELEVANT|1-5",
+        "n_sampled": 15,
+        "cell_population": 322,
+        "pool_weight": 0.038333,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|NOT_RELEVANT|11-20",
+        "n_sampled": 15,
+        "cell_population": 701,
+        "pool_weight": 0.083452,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|NOT_RELEVANT|6-10",
+        "n_sampled": 15,
+        "cell_population": 294,
+        "pool_weight": 0.035,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|relevant|1-5",
+        "n_sampled": 15,
+        "cell_population": 473,
+        "pool_weight": 0.05631,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|relevant|11-20",
+        "n_sampled": 15,
+        "cell_population": 889,
+        "pool_weight": 0.105833,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|relevant|6-10",
+        "n_sampled": 15,
+        "cell_population": 501,
+        "pool_weight": 0.059643,
+        "raw_agreement": 0.9333
+      },
+      {
+        "stratum": "Proposed|NOT_RELEVANT|1-5",
+        "n_sampled": 15,
+        "cell_population": 178,
+        "pool_weight": 0.02119,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|NOT_RELEVANT|11-20",
+        "n_sampled": 15,
+        "cell_population": 226,
+        "pool_weight": 0.026905,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|NOT_RELEVANT|6-10",
+        "n_sampled": 15,
+        "cell_population": 191,
+        "pool_weight": 0.022738,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|relevant|1-5",
+        "n_sampled": 15,
+        "cell_population": 559,
+        "pool_weight": 0.066548,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|relevant|11-20",
+        "n_sampled": 15,
+        "cell_population": 478,
+        "pool_weight": 0.056905,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|relevant|6-10",
+        "n_sampled": 15,
+        "cell_population": 408,
+        "pool_weight": 0.048571,
+        "raw_agreement": 1.0
+      }
+    ],
+    "confusion_human_rows_selene_cols": {
+      "relevant": {
+        "relevant": 133,
+        "NOT_RELEVANT": 0
+      },
+      "NOT_RELEVANT": {
+        "relevant": 2,
+        "NOT_RELEVANT": 135
+      }
+    }
+  },
+  "three_way_graded": {
+    "n_pairs": 270,
+    "unweighted_raw_agreement": 0.9889,
+    "pool_reweighted_raw_agreement": 0.9904,
+    "gwet_ac1_unweighted": 0.984,
+    "cohen_kappa_unweighted": 0.9818,
+    "per_stratum": [
+      {
+        "stratum": "BaseDense|NOT_RELEVANT|1-5",
+        "n_sampled": 15,
+        "cell_population": 477,
+        "pool_weight": 0.056786,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|NOT_RELEVANT|11-20",
+        "n_sampled": 15,
+        "cell_population": 1197,
+        "pool_weight": 0.1425,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|NOT_RELEVANT|6-10",
+        "n_sampled": 15,
+        "cell_population": 538,
+        "pool_weight": 0.064048,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "BaseDense|relevant|1-5",
+        "n_sampled": 15,
+        "cell_population": 318,
+        "pool_weight": 0.037857,
+        "raw_agreement": 0.9333
+      },
+      {
+        "stratum": "BaseDense|relevant|11-20",
+        "n_sampled": 15,
+        "cell_population": 393,
+        "pool_weight": 0.046786,
+        "raw_agreement": 0.9333
+      },
+      {
+        "stratum": "BaseDense|relevant|6-10",
+        "n_sampled": 15,
+        "cell_population": 257,
+        "pool_weight": 0.030595,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|NOT_RELEVANT|1-5",
+        "n_sampled": 15,
+        "cell_population": 322,
+        "pool_weight": 0.038333,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|NOT_RELEVANT|11-20",
+        "n_sampled": 15,
+        "cell_population": 701,
+        "pool_weight": 0.083452,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|NOT_RELEVANT|6-10",
+        "n_sampled": 15,
+        "cell_population": 294,
+        "pool_weight": 0.035,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|relevant|1-5",
+        "n_sampled": 15,
+        "cell_population": 473,
+        "pool_weight": 0.05631,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|relevant|11-20",
+        "n_sampled": 15,
+        "cell_population": 889,
+        "pool_weight": 0.105833,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "DOS-RAG|relevant|6-10",
+        "n_sampled": 15,
+        "cell_population": 501,
+        "pool_weight": 0.059643,
+        "raw_agreement": 0.9333
+      },
+      {
+        "stratum": "Proposed|NOT_RELEVANT|1-5",
+        "n_sampled": 15,
+        "cell_population": 178,
+        "pool_weight": 0.02119,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|NOT_RELEVANT|11-20",
+        "n_sampled": 15,
+        "cell_population": 226,
+        "pool_weight": 0.026905,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|NOT_RELEVANT|6-10",
+        "n_sampled": 15,
+        "cell_population": 191,
+        "pool_weight": 0.022738,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|relevant|1-5",
+        "n_sampled": 15,
+        "cell_population": 559,
+        "pool_weight": 0.066548,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|relevant|11-20",
+        "n_sampled": 15,
+        "cell_population": 478,
+        "pool_weight": 0.056905,
+        "raw_agreement": 1.0
+      },
+      {
+        "stratum": "Proposed|relevant|6-10",
+        "n_sampled": 15,
+        "cell_population": 408,
+        "pool_weight": 0.048571,
+        "raw_agreement": 1.0
+      }
+    ],
+    "confusion_human_rows_selene_cols": {
+      "DEFINITIONAL": {
+        "DEFINITIONAL": 45,
+        "RELATED": 0,
+        "NOT_RELEVANT": 0
+      },
+      "RELATED": {
+        "DEFINITIONAL": 1,
+        "RELATED": 87,
+        "NOT_RELEVANT": 0
+      },
+      "NOT_RELEVANT": {
+        "DEFINITIONAL": 0,
+        "RELATED": 2,
+        "NOT_RELEVANT": 135
+      }
+    }
+  }
+}

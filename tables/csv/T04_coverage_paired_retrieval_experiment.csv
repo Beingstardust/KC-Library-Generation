@@ -1,0 +1,4 @@
+a,b,units,diff,ci95_low,ci95_high,units_a_better,units_b_better,holm_p,units_drafted_both,raw_diff_drafted,length_adjusted_diff,adj_ci95_low,adj_ci95_high
+AutoKLib,Dense,151,0.2539,0.189,0.3186,87,17,0.0,138,0.2627,0.2269,0.1497,0.3011
+AutoKLib,DOS RAG,151,0.0823,0.0273,0.1368,51,20,0.000303,141,0.0941,0.1265,0.0335,0.2157
+Dense,DOS RAG,151,-0.1716,-0.2295,-0.1118,15,64,0.0,143,-0.1672,-0.0803,-0.1575,-0.0008

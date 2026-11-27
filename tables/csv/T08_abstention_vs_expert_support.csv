@@ -1,0 +1,8 @@
+experiment,configuration,drafted,abstained,technical_failure,abstained_on_unsupported,abstained_on_supported,drafted_on_unsupported,precision,recall
+Retrieval,AutoKLib,144,14,1,7,7,0,0.5,1.0
+Retrieval,DOS RAG,154,4,1,2,2,5,0.5,0.2857
+Retrieval,"DOS RAG, matched budget",142,17,0,5,12,2,0.2941,0.7143
+Retrieval,Dense,147,11,1,5,6,2,0.4545,0.7143
+Drafter,Qwen,145,14,0,7,7,0,0.5,1.0
+Drafter,Gemma,149,10,0,6,4,1,0.6,0.8571
+Drafter,DeepSeek,149,9,1,6,3,1,0.6667,0.8571

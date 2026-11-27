@@ -57,6 +57,9 @@ docs/
   workflows/, examples/
 evaluation_suite/     Statistical evaluation harness, frozen reference data, and the exact
                       files each number in the paper is sourced from — see its own README
+tables/               The paper's results tables and the supplementary tables the paper
+                      refers to this repository for, as CSV, Markdown and one PDF, with
+                      the script that rebuilds them from evaluation_suite/
 ```
 
 ## Setup

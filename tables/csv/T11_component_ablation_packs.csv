@@ -1,0 +1,7 @@
+configuration,mean_passages,mean_chars,empty_packs,draftable,weak_fallback,insufficient_support,insufficient_on_expert_unsupported,insufficient_on_expert_supported
+Full pipeline,16.52,4957.0,4,150,4,5,5,0
+Pseudo-relevance feedback off,17.07,5211.0,1,153,4,2,2,0
+Structural search off,14.74,4706.4,4,150,4,5,5,0
+Relative threshold off,20.34,5954.0,3,152,3,4,4,0
+Sibling check off,17.31,5214.4,4,149,4,6,5,1
+Context recovery off,11.91,3760.3,6,134,18,7,5,2

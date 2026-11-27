@@ -1,0 +1,5 @@
+check,size,result,detail
+Primary and secondary judge on the same claims,"7,747 claims","agreement 0.7176, Gwet's AC1 0.6076","both supported 5,347, both not 212, only primary 1,957, only secondary 231"
+"Primary judge, repeated evaluation","7,610 claims, 996 drafts",0.9983 of decisions reproduced,15 drafts excluded: claim decomposition gave a different number of claims
+"Padding test, secondary judge","1,333 claims",0.6519 -> 0.9152,"414 claims became supported, 63 unsupported; exact sign test p < 1e-63"
+"Padding test, primary judge",143 drafts,0.9537 -> 0.9712,mean over drafts
