@@ -1,8 +1,6 @@
-# KC Library: Source-Grounded Knowledge Component Construction
+# AutoKLib: Source-Grounded Knowledge Component Library Construction
 
-This repository accompanies the paper *"Constructing a Source-Grounded Knowledge Component Library from Course Materials"*, submitted to the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC 2027), AIED track.
-
-> **Review status.** This paper is currently under double-blind review. Author identity is withheld from this repository until the review process concludes; the license and citation files below will be updated with full author information at that point.
+This repository accompanies the paper *"AutoKLib: Automated Construction of a Source-Grounded Knowledge Component Library from Course Materials"* by Shifin Mohammed, Myra Spiliopoulou, and Christian Beyer (Otto von Guericke University Magdeburg), accepted as a full paper at the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC 2027), AIED track.
 
 ## What this is
 
@@ -54,6 +52,7 @@ docs/
                       Kept for transparency about how the pipeline reached its current
                       behaviour, including the interventions that were tried and rejected.
   methodology/        Evidence-quality judging method and a defect log from development
+  console/            Screenshots of the expert review console (see "Review console" below)
   workflows/, examples/
 evaluation_suite/     Statistical evaluation harness, frozen reference data, and the exact
                       files each number in the paper is sourced from — see its own README
@@ -95,6 +94,26 @@ sbatch --dependency=afterok:<id> v3/jobs/04_review_packets.sbatch
 
 **On full reproducibility:** the evaluation reported in the paper was run on an institutional HPC cluster against course PDFs the authors do not have redistribution rights to (see Data Availability below). A single-command, fully automated rerun of the entire pipeline against the exact original data is therefore not possible from this repository alone. What *is* reproducible: the code itself, against your own course materials and compute; and the paper's reported statistics, against the frozen intermediate evaluation data released in `evaluation_suite/` (see that directory's README for exactly how each reported number is derived and how to recompute it).
 
+## Review console
+
+The expert review reported in the paper was done in a review console, a Streamlit app that shows each draft next to its evidence passages, their source pages, and the support state, and records the expert's decision to accept, edit, replace, or reject the draft. The screenshots below were taken in September 2026 on a Data Mining review run during development, so the counts they show are not the evaluated results reported in the paper. The console's source code is not part of this repository.
+
+**Library overview.** Number of review packets (KC units and topic units), with the draft status and review mode counts used to plan the review.
+
+![Library overview of the review console](docs/console/console_library_overview.png)
+
+**Review queue.** Every unit with its draft status, review mode, reviewer status, and how far the latest edit is from the machine draft.
+
+![Review queue of the review console](docs/console/console_review_queue.png)
+
+**One unit.** The draft for *Information Gain* with its support state; the tabs next to it hold the evidence passages with their source pages and the raw packet.
+
+![Draft view of one unit in the review console](docs/console/console_unit_draft.png)
+
+**Decision.** The expert chooses an action, edits the name or definition if needed, and leaves notes; decisions are saved separately from the pipeline outputs.
+
+![Review decision form of the review console](docs/console/console_review_decision.png)
+
 ## Data availability
 
 The course materials used as source corpora in the paper's evaluation are third-party textbooks and educational resources, subject to their original licensing and copyright conditions. The source PDFs — and any derived full-text extraction of them — are therefore not included in this repository. This matches the Data Availability statement in the paper itself.
@@ -107,4 +126,15 @@ Released under the MIT License (see `LICENSE`). The vendored DOS RAG comparator 
 
 ## Citation
 
-See `CITATION.cff`. A full citation with author information will be added once the double-blind review process concludes.
+If you use this code or data, please cite the paper (see also `CITATION.cff`). The DOI will be added once ACM publishes the proceedings.
+
+```bibtex
+@inproceedings{mohammed2027autoklib,
+  author    = {Mohammed, Shifin and Spiliopoulou, Myra and Beyer, Christian},
+  title     = {{AutoKLib}: Automated Construction of a Source-Grounded Knowledge Component Library from Course Materials},
+  booktitle = {Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)},
+  year      = {2027},
+  address   = {Gwangju, Republic of Korea},
+  publisher = {ACM}
+}
+```

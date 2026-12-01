@@ -54,4 +54,4 @@ The frozen JSONL files under `reference_eval/output/` and the gold reference lib
 
 What is **not** included, and why: `reference_library/corpus_support/` originally held the source course PDFs and their full sentence-level extraction. Both are excluded here — the course materials are third-party copyrighted textbooks not licensed for redistribution (see the root `README.md`'s Data Availability section). The `evidence_store/` subdirectory *is* included, since it stores only content hashes and structural metadata (document, page, heading) rather than the underlying text.
 
-The `human_final_approval.approved_by` field in the frozen gold reference library has been redacted to a generic placeholder; the original reviewer identity is not needed to interpret or reproduce any reported statistic.
+The `human_final_approval.approved_by` field in the frozen gold reference library holds the placeholder `reference_reviewer` instead of the reviewer's personal e-mail address. The reviewer is the domain expert described in the paper, who is its first author; the field is not needed to interpret or reproduce any reported statistic.

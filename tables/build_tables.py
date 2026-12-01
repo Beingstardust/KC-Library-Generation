@@ -158,13 +158,8 @@ def retrieval() -> dict:
     by_arm = defaultdict(dict)
     for r in jl(OUT / "ablation_rows.jsonl"):
         by_arm[r["arm"]][r["unit_id"]] = r
-    # Some passage texts were redacted for anonymous review, which changes their hash; map them back
-    # to the key under which their label is stored.
-    alias = json.loads((DATA / "redacted_passage_keys.json").read_text(encoding="utf-8"))["aliases"]
-
     def key(kc, text):
-        k = f"{kc}|{pid(text)}"
-        return alias.get(k, k)
+        return f"{kc}|{pid(text)}"
 
     per = {name: defaultdict(dict) for name in ARMS}
     for name, arm in ARMS.items():
@@ -920,13 +915,6 @@ evaluation outputs and stops if the two differ.
   `cl100k_base`. They are not recomputed here: counting only the evidence texts stored in
   `ablation_rows.jsonl` gives close but not identical values (1,092, 2,906, 1,009 and 2,203 per unit
   with evidence, for AutoKLib, DOS RAG, matched DOS RAG and Dense).
-- **Redacted passages.** For anonymous review, an institution name was replaced by
-  `[REDACTED-INSTITUTION]` in 86 evidence passages of `ablation_rows.jsonl`. This changes their
-  hash, so their relevance labels are no longer found under the redacted text.
-  `data/redacted_passage_keys.json` maps each redacted passage to the key of its stored label
-  (hashes only), and with it the stored retrieval results are reproduced exactly.
-  `evaluation_suite/reference_eval/analyse_retrieval_paired.py` does not apply this mapping, so on
-  this repository it gives values that differ slightly from its stored output.
 - **Not in this repository.** The rebuilt evidence packs and new relevance labels of the component
   ablation (T10 to T12) and the annotation sheet of the human relevance check (T15) are not included;
   their summaries are in `data/`.

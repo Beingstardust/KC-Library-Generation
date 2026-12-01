@@ -1,18 +1,42 @@
 cff-version: 1.2.0
-message: >-
-  This repository accompanies a paper currently under double-blind review.
-  Author information and the final citation will be added once review
-  concludes; please check back or contact the venue for a citable reference
-  in the meantime.
-title: "Constructing a Source-Grounded Knowledge Component Library from Course Materials"
+message: "If you use this software, please cite the paper below."
+title: "AutoKLib: Automated Construction of a Source-Grounded Knowledge Component Library from Course Materials"
 type: software
+license: MIT
+repository-code: "https://github.com/Beingstardust/KC-Library-Generation"
 authors:
-  - name: "Anonymous Author(s)"
+  - family-names: Mohammed
+    given-names: Shifin
+    affiliation: "Otto von Guericke University Magdeburg"
+    orcid: "https://orcid.org/0009-0008-1335-5798"
+  - family-names: Spiliopoulou
+    given-names: Myra
+    affiliation: "Otto von Guericke University Magdeburg"
+    orcid: "https://orcid.org/0000-0002-1828-5759"
+  - family-names: Beyer
+    given-names: Christian
+    affiliation: "Otto von Guericke University Magdeburg"
+    orcid: "https://orcid.org/0000-0001-8604-9523"
 preferred-citation:
   type: conference-paper
-  title: "Constructing a Source-Grounded Knowledge Component Library from Course Materials"
+  title: "AutoKLib: Automated Construction of a Source-Grounded Knowledge Component Library from Course Materials"
   authors:
-    - name: "Anonymous Author(s)"
+    - family-names: Mohammed
+      given-names: Shifin
+      orcid: "https://orcid.org/0009-0008-1335-5798"
+    - family-names: Spiliopoulou
+      given-names: Myra
+      orcid: "https://orcid.org/0000-0002-1828-5759"
+    - family-names: Beyer
+      given-names: Christian
+      orcid: "https://orcid.org/0000-0001-8604-9523"
+  collection-title: "Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
   conference:
-    name: "The 42nd ACM/SIGAPP Symposium on Applied Computing (SAC 2027)"
+    name: "The 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
+    city: Gwangju
+    country: KR
+    date-start: 2027-04-05
+    date-end: 2027-04-09
+  publisher:
+    name: ACM
   year: 2027
